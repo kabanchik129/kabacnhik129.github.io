@@ -94,6 +94,16 @@ section{padding:88px 40px}
 .order-btn:hover{background:#c8181d;transform:scale(1.05)}
 .view-btn{background:transparent;color:var(--muted);border:1px solid var(--border);padding:8px 12px;border-radius:7px;font-family:'Jost',sans-serif;font-size:.82rem;cursor:pointer;transition:all .2s}
 .view-btn:hover{border-color:var(--accent);color:var(--accent)}
+/* ════════════════════ SEARCH BAR ════════════════════ */
+.search-wrap{margin-bottom:20px;max-width:420px;position:relative}
+.search-wrap input{width:100%;padding:11px 40px 11px 16px;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Jost',sans-serif;font-size:.92rem;transition:border-color .2s}
+.search-wrap input:focus{outline:none;border-color:var(--accent)}
+.search-wrap .s-clear{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);font-size:1rem;cursor:pointer;padding:2px 5px;transition:color .2s}
+.search-wrap .s-clear:hover{color:var(--accent)}
+/* Settings toggle */
+.toggle-row{display:flex;align-items:center;gap:10px;cursor:pointer;padding:4px 0}
+.toggle-row input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.toggle-row span{font-size:.9rem;color:var(--text)}
 .empty-state{padding:60px 0;text-align:center;color:var(--muted);max-width:400px}
 .empty-icon{font-size:3.5rem;margin-bottom:16px;opacity:.35}
 .empty-state h3{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:8px;opacity:.45}
@@ -430,9 +440,9 @@ footer .logo{justify-content:center;display:inline-flex;margin-bottom:12px}
 
 <!-- ════════════════════ HERO ════════════════════ -->
 <section class="hero">
-  <div class="eyebrow fu">Офіційний магазин</div>
-  <h1 class="fu">Все що треба —<br><em>в одному</em><br>магазині</h1>
-  <p class="hero-desc fu">Товари під замовлення. Передоплата 500 грн, решта при отриманні. Доставка Новою Поштою по всій Україні.</p>
+  <div class="eyebrow fu">ОФІЦІЙНИЙ МАГАЗИН</div>
+  <h1 class="fu">Офіційний магазин<br><em>Powermatic</em></h1>
+  <p class="hero-desc fu">Доставка Новою Поштою по всій Україні.</p>
   <div class="hero-btns fu">
     <a href="#catalog" class="btn btn-p">🃏 Переглянути товари</a>
     <a href="tel:0962000369" class="btn btn-g">📞 0962 000 369</a>
@@ -440,7 +450,6 @@ footer .logo{justify-content:center;display:inline-flex;margin-bottom:12px}
   <div class="hero-badges">
     <div class="badge fu"><div class="badge-i">🔒</div><span>Безпечна<br>угода</span></div>
     <div class="badge fu"><div class="badge-i">🚚</div><span>Нова Пошта<br>по Україні</span></div>
-    <div class="badge fu"><div class="badge-i">💳</div><span>Передоплата<br>500 грн</span></div>
     <div class="badge fu"><div class="badge-i">⭐</div><span>Якісні<br>товари</span></div>
   </div>
 </section>
@@ -450,6 +459,10 @@ footer .logo{justify-content:center;display:inline-flex;margin-bottom:12px}
   <div class="sec-label">Каталог</div>
   <h2 class="sec-title">Наші товари</h2>
   <div class="divider"></div>
+  <div id="searchWrap" class="search-wrap" style="display:none">
+    <input type="text" id="searchInput" placeholder="🔍 Пошук товарів..." oninput="doSearch(this.value)" autocomplete="off"/>
+    <button class="s-clear" onclick="clearSearch()" title="Очистити">✕</button>
+  </div>
   <div class="cat-filters" id="catFilters">
     <button class="cf on" data-cat="all" onclick="filterCat(this)">Всі</button>
   </div>
@@ -466,7 +479,7 @@ footer .logo{justify-content:center;display:inline-flex;margin-bottom:12px}
   <div class="steps">
     <div class="step"><div class="step-n">01</div><div class="step-icon">🛍️</div><div class="step-title">Оберіть товар</div><div class="step-desc">Знайдіть потрібний товар у каталозі та натисніть «Замовити»</div></div>
     <div class="step"><div class="step-n">02</div><div class="step-icon">📝</div><div class="step-title">Залиште дані</div><div class="step-desc">Вкажіть ім'я та телефон — ми зв'яжемось у Viber або WhatsApp</div></div>
-    <div class="step"><div class="step-n">03</div><div class="step-icon">💳</div><div class="step-title">Передоплата 500 грн</div><div class="step-desc">Переказуєте 500 грн на карту для підтвердження замовлення</div></div>
+    <div class="step"><div class="step-n">03</div><div class="step-icon">💬</div><div class="step-title">Обговоріть деталі</div><div class="step-desc">Уточніть наявність, вартість та умови доставки з нашим менеджером</div></div>
     <div class="step"><div class="step-n">04</div><div class="step-icon">📦</div><div class="step-title">Отримайте товар</div><div class="step-desc">Через ~2 тижні забираєте на Новій Пошті та сплачуєте залишок</div></div>
   </div>
 </section>
@@ -493,9 +506,9 @@ footer .logo{justify-content:center;display:inline-flex;margin-bottom:12px}
     </div>
     <div class="c-card">
       <h3>Умови замовлення</h3>
-      <p>Усі товари під замовлення. Уточніть наявність перед оплатою.</p>
-      <div class="hl"><div class="hl-main">Передоплата: <span>500 грн</span></div><div class="hl-note">Решта при отриманні товару</div></div>
-      <div class="hl"><div class="hl-main">Термін: <span>~2 тижні</span></div><div class="hl-note">Нова Пошта по всій Україні</div></div>
+      <p>Уточніть наявність перед оплатою.</p>
+      <div class="hl"><div class="hl-main">Доставка: <span>~2 тижні</span></div><div class="hl-note">Нова Пошта по всій Україні</div></div>
+      <div class="hl"><div class="hl-main">Оплата: <span>При отриманні</span></div><div class="hl-note">Зручно і безпечно</div></div>
       <a href="tel:0962000369" class="btn btn-p" style="width:100%;justify-content:center;margin-top:6px;">📞 Зателефонувати</a>
     </div>
   </div>
@@ -505,7 +518,7 @@ footer .logo{justify-content:center;display:inline-flex;margin-bottom:12px}
   <div class="logo" style="justify-content:center;display:inline-flex;margin-bottom:12px;">
     <div class="logo-icon">🃏</div>Powermatic
   </div>
-  <p>© 2025 Powermatic — товари під замовлення</p>
+  <p>© 2025 Powermatic</p>
   <p style="margin-top:5px;">Тел: 0962000369 · Viber · WhatsApp</p>
 </footer>
 
@@ -529,9 +542,9 @@ footer .logo{justify-content:center;display:inline-flex;margin-bottom:12px}
         <div class="detail-desc" id="dDesc"></div>
         <a href="#" class="detail-link" id="dLink" style="display:none;" target="_blank">🔗 Переглянути джерело</a>
         <div class="detail-conditions">
-          <p>💳 Передоплата: <span>500 грн</span></p>
           <p>🚚 Доставка: <span>~2 тижні, Нова Пошта</span></p>
-          <p>💰 Решта: <span>при отриманні</span></p>
+          <p>💰 Оплата: <span>При отриманні товару</span></p>
+          <p>📦 Уточніть: <span>Наявність перед замовленням</span></p>
         </div>
         <div class="detail-btns">
           <button class="btn btn-p" id="dOrderBtn" onclick="openOrderFromDetail()">🛒 Замовити</button>
@@ -546,17 +559,17 @@ footer .logo{justify-content:center;display:inline-flex;margin-bottom:12px}
 <div class="overlay" id="orderOverlay">
   <div class="order-modal">
     <button class="modal-x" onclick="closeOrder()">✕</button>
-    <div class="modal-h3">🃏 Оформити замовлення</div>
-    <p class="modal-sub">Ми зв'яжемось з вами протягом дня</p>
+    <div class="modal-h3">🃏 Оформить заказ</div>
+    <p class="modal-sub">Мы свяжемся с вами в течение дня по телефону или Viber/WhatsApp</p>
     <div class="prod-row-mini" id="orderProdInfo"></div>
     <div id="orderForm">
-      <div class="fg"><label>Ваше ім'я *</label><input type="text" id="oName" placeholder="Іван Іванов"/></div>
-      <div class="fg"><label>Телефон *</label><input type="tel" id="oPhone" placeholder="+380..."/></div>
-      <div class="fg"><label>Кількість</label>
+      <div class="fg"><label>ФИО (Ваше полное имя) *</label><input type="text" id="oName" placeholder="Иван Иванов"/></div>
+      <div class="fg"><label>Номер телефона *</label><input type="tel" id="oPhone" placeholder="+380..."/></div>
+      <div class="fg"><label>Количество</label>
         <select id="oQty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
       </div>
-      <div class="fg"><label>Коментар (необов'язково)</label><textarea id="oComment" placeholder="Питання або побажання..."></textarea></div>
-      <button class="btn btn-p" style="width:100%;justify-content:center;" id="orderSubmitBtn" onclick="submitOrder()">✅ Надіслати замовлення</button>
+      <div class="fg"><label>Комментарий (не обязательно)</label><textarea id="oComment" placeholder="Вопросы или пожелания..."></textarea></div>
+      <button class="btn btn-p" style="width:100%;justify-content:center;" id="orderSubmitBtn" onclick="submitOrder()">✅ Отправить заказ</button>
     </div>
     <div id="orderOk" class="success-state" style="display:none;">
       <div class="s-icon">🎉</div>
@@ -614,8 +627,9 @@ footer .logo{justify-content:center;display:inline-flex;margin-bottom:12px}
             <p>📦 <b style="color:var(--text)">Товари</b> — перегляд і керування каталогом</p>
             <p>➕ <b style="color:var(--text)">Додати</b> — вручну або за посиланням (AliExpress, Temu…)</p>
             <p>🛒 <b style="color:var(--text)">Замовлення</b> — всі замовлення з сайту</p>
-            <p>⚙️ <b style="color:var(--text)">Налаштування</b> — зміна пароля адміна</p>
-            <p style="margin-top:10px;font-size:.8rem;">☁️ База даних: Supabase</p>
+            <p>⚙️ <b style="color:var(--text)">Налаштування</b> — email сповіщення, пошук, пароль, API</p>
+            <p style="margin-top:10px;font-size:.8rem;">📧 Email: <span id="dashEmail" style="color:var(--accent)">—</span></p>
+            <p style="font-size:.8rem;">☁️ База даних: Supabase</p>
           </div>
         </div>
 
@@ -691,9 +705,53 @@ footer .logo{justify-content:center;display:inline-flex;margin-bottom:12px}
 
         <!-- SETTINGS -->
         <div class="adm-tab" id="tab-settings">
-          <div class="tab-head"><h2>Налаштування</h2><p>Керування паролем адміна</p></div>
+          <div class="tab-head"><h2>Налаштування</h2><p>Пошта, пошук, пароль та API</p></div>
 
+          <!-- EMAIL -->
           <div class="settings-form">
+            <h3>📧 Email ротация для замовлень</h3>
+            <p style="color:var(--muted);font-size:.84rem;margin-bottom:12px;">
+              <b>Лимит Web3Forms:</b> 240 запросів на адресу в місяць. При досягненні лімітів система автоматично переходить на наступну почту.
+              Через 31 день все зафіксовано (лічильники скидаються до першої почти).<br><br>
+              <b style="color:var(--text)">Як отримати ключ (1 хвилина):</b><br>
+              1. Перейди на <a href="https://web3forms.com" target="_blank" style="color:var(--accent)">web3forms.com</a><br>
+              2. Введи свій email → натисни <b>«Create Access Key»</b><br>
+              3. Скопіюй ключ та встав нижче
+            </p>
+            
+            <label style="margin-top:14px;"><b>Web3Forms Access Key</b></label>
+            <input type="text" id="w3fKey" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+              oninput="saveW3fKey(this.value)"
+              style="font-family:monospace;font-size:.82rem;letter-spacing:.04em;margin-bottom:10px"/>
+            <div id="emailStatus" style="font-size:.78rem;margin-bottom:14px;color:var(--muted)"></div>
+            
+            <label><b>Email адреси (по одній на рядок)</b></label>
+            <textarea id="orderEmailsList" placeholder="email1@example.com&#10;email2@example.com&#10;email3@example.com" 
+              style="width:100%;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Jost',sans-serif;font-size:.9rem;resize:vertical;min-height:80px;margin-bottom:10px;"></textarea>
+            <button class="btn btn-p btn-sm" onclick="saveOrderEmailsList()">💾 Зберегти email'и</button>
+            
+            <div style="margin-top:16px;padding:12px;background:var(--bg2);border-radius:8px;border:1px solid var(--border);">
+              <div style="font-size:.85rem;color:var(--muted);margin-bottom:8px;"><b style="color:var(--text)">📊 Статистика:</b></div>
+              <div id="emailStatsDisplay" style="font-size:.82rem;color:var(--muted);line-height:1.8;"></div>
+              <button class="btn btn-g btn-sm" style="margin-top:8px;" onclick="resetEmailStats()">🔄 Скинути статистику</button>
+            </div>
+            
+            <button class="btn btn-g btn-sm" style="margin-top:10px;" onclick="testEmail()">📤 Надіслати тестовий лист</button>
+            <div id="emailTestStatus" style="font-size:.78rem;margin-top:6px;"></div>
+          </div>
+
+          <!-- SEARCH TOGGLE -->
+          <div style="margin-top:22px;" class="settings-form">
+            <h3>🔍 Пошук на сайті</h3>
+            <p style="color:var(--muted);font-size:.84rem;margin-bottom:12px;">Показувати поле пошуку в каталозі товарів</p>
+            <label class="toggle-row">
+              <input type="checkbox" id="searchToggle" onchange="toggleSearchSetting(this.checked)"/>
+              <span>Увімкнути пошук у каталозі</span>
+            </label>
+          </div>
+
+          <!-- PASSWORD -->
+          <div style="margin-top:22px;" class="settings-form">
             <h3>🔐 Змінити пароль адміна</h3>
             <label>Поточний пароль</label>
             <input type="password" id="curPass" placeholder="Введіть поточний пароль"/>
@@ -707,6 +765,7 @@ footer .logo{justify-content:center;display:inline-flex;margin-bottom:12px}
             <div class="settings-msg" id="passMsg"></div>
           </div>
 
+          <!-- ANTHROPIC API -->
           <div style="margin-top:22px;" class="settings-form">
             <h3>🤖 Anthropic API (імпорт товарів)</h3>
             <p style="color:var(--muted);font-size:.84rem;margin-bottom:12px;">
@@ -714,12 +773,13 @@ footer .logo{justify-content:center;display:inline-flex;margin-bottom:12px}
               Отримати безкоштовно: <a href="https://console.anthropic.com/keys" target="_blank" style="color:var(--accent)">console.anthropic.com/keys</a>
             </p>
             <label>API ключ</label>
-            <input type="password" id="anthropicKey" placeholder="sk-ant-api03-..." 
+            <input type="password" id="anthropicKey" placeholder="sk-ant-api03-..."
               oninput="saveAnthropicKey(this.value)"
               style="font-family:monospace;font-size:.82rem;letter-spacing:.04em"/>
             <div id="anthropicKeyStatus" style="font-size:.78rem;margin-top:5px;color:var(--muted)"></div>
           </div>
 
+          <!-- SUPABASE -->
           <div style="margin-top:22px;" class="settings-form">
             <h3>☁️ Supabase</h3>
             <p style="color:var(--muted);font-size:.84rem;margin-bottom:12px;">Поточне підключення до бази даних</p>
@@ -770,6 +830,7 @@ let adminAuthed = false;
 async function boot() {
   initSecret();
   scrollReveal();
+  applySearchSetting();
   await loadProducts();
 }
 
@@ -953,6 +1014,7 @@ async function submitOrder() {
     product:  activeProd.name,
     price:    activeProd.price,
     total:    activeProd.price * qty,
+    link:     activeProd.link || '',
     status:   'new'
   };
 
@@ -962,11 +1024,14 @@ async function submitOrder() {
     if (error) throw error;
   } catch(err) {
     console.warn('Order save error:', err);
-    // Continue anyway — TG will still get the notification
+    // Continue anyway — TG + email will still get the notification
   }
 
   // Send Telegram notification
   await sendTG(orderData);
+
+  // Send Email notification
+  await sendEmailNotify(orderData);
 
   document.getElementById('orderForm').style.display = 'none';
   document.getElementById('orderOk').style.display   = '';
@@ -983,6 +1048,7 @@ async function sendTG(o) {
     `💰 Сума: <b>${o.total} грн</b>\n\n` +
     `👤 Клієнт: ${o.name}\n` +
     `📞 Телефон: <a href="tel:${o.phone}">${o.phone}</a>` +
+    (o.link ? `\n🔗 Товар: ${o.link}` : '') +
     (o.comment ? `\n💬 Коментар: ${o.comment}` : '') +
     `\n\n🕐 ${now}`;
 
@@ -999,7 +1065,264 @@ async function sendTG(o) {
   }
 }
 
-// Close overlays on backdrop click
+// ════════════════════════════════════════
+// EMAIL NOTIFICATIONS (Web3Forms)
+// ════════════════════════════════════════
+// ════════════════════════════════════════
+// EMAIL NOTIFICATIONS (Web3Forms) с ротацией почт
+// ════════════════════════════════════════
+function getW3fKey() {
+  return localStorage.getItem('w3f_key') || '';
+}
+
+function getOrderEmails() {
+  const saved = localStorage.getItem('order_emails');
+  return saved ? JSON.parse(saved) : ['pisar-delovod@proton.me'];
+}
+
+function saveOrderEmails(emails) {
+  localStorage.setItem('order_emails', JSON.stringify(emails.filter(e => e.trim())));
+}
+
+// Функция выбора почты с ротацией
+function selectEmailForOrder() {
+  const emails = getOrderEmails();
+  if (!emails.length) return 'pisar-delovod@proton.me';
+  
+  if (emails.length === 1) return emails[0];
+  
+  const emailStats = localStorage.getItem('email_stats');
+  let stats = emailStats ? JSON.parse(emailStats) : {};
+  
+  // Инициализируем статистику для всех почт
+  emails.forEach(email => {
+    if (!stats[email]) {
+      stats[email] = { count: 0, firstDate: new Date().toISOString() };
+    }
+  });
+  
+  const now = new Date();
+  let currentEmail = localStorage.getItem('current_email_idx') || '0';
+  let emailIdx = parseInt(currentEmail);
+  
+  // Проверяем первую почту для сброса по дням
+  const firstEmail = emails[0];
+  const firstEmailStats = stats[firstEmail];
+  const firstDate = new Date(firstEmailStats.firstDate);
+  const daysDiff = Math.floor((now - firstDate) / (1000 * 60 * 60 * 24));
+  
+  // Если прошло 31+ дня - сбрасываем все счетчики
+  if (daysDiff >= 31) {
+    Object.keys(stats).forEach(email => {
+      stats[email] = { count: 0, firstDate: new Date().toISOString() };
+    });
+    emailIdx = 0;
+    localStorage.setItem('current_email_idx', '0');
+  }
+  
+  // Выбираем почту на основе счетчика
+  if (emailIdx >= emails.length) emailIdx = 0;
+  
+  let selectedEmail = emails[emailIdx];
+  let selectedStats = stats[selectedEmail];
+  
+  // Если на текущей почте >= 240 запросов, переходим на следующую
+  if (selectedStats.count >= 240) {
+    emailIdx = (emailIdx + 1) % emails.length;
+    selectedEmail = emails[emailIdx];
+    selectedStats = stats[selectedEmail];
+    localStorage.setItem('current_email_idx', emailIdx.toString());
+  }
+  
+  // Увеличиваем счетчик
+  selectedStats.count++;
+  stats[selectedEmail] = selectedStats;
+  localStorage.setItem('email_stats', JSON.stringify(stats));
+  
+  return selectedEmail;
+}
+
+function getOrderEmail() {
+  return selectEmailForOrder();
+}
+
+async function sendEmailNotify(o) {
+  const key = getW3fKey();
+  if (!key) { console.warn('📧 Web3Forms key не вказано — email не надіслано'); return; }
+  const now = new Date().toLocaleString('uk-UA', {timeZone:'Europe/Kiev'});
+  const msg =
+    `🃏 НОВЕ ЗАМОВЛЕННЯ — Powermatic\n\n` +
+    `📦 ${o.product}\n` +
+    `🔢 Кількість: ${o.qty} шт\n` +
+    `💰 Сума: ${o.total} грн\n\n` +
+    `👤 Клієнт: ${o.name}\n` +
+    `📞 Телефон: ${o.phone}\n` +
+    (o.link ? `🔗 Товар: ${o.link}\n` : '') +
+    (o.comment ? `💬 Коментар: ${o.comment}\n` : '') +
+    `\n🕐 ${now}`;
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        access_key: key,
+        subject: `🃏 НОВЕ ЗАМОВЛЕННЯ — ${o.product} (${o.total} грн) від ${o.name}`,
+        from_name: 'Powermatic Shop',
+        message: msg
+      })
+    });
+    const data = await res.json();
+    if (data.success) console.log('📧 Email надіслано на', getOrderEmail());
+    else console.warn('📧 Web3Forms помилка:', data.message);
+  } catch(err) {
+    console.warn('Email send error:', err);
+  }
+}
+
+// Тестовий лист
+async function testEmail() {
+  const st = document.getElementById('emailTestStatus');
+  const key = getW3fKey();
+  if (!key) { st.innerHTML = '<span style="color:var(--accent)">⚠️ Спочатку введіть Web3Forms Access Key</span>'; return; }
+  st.innerHTML = '⏳ Надсилаємо тест...';
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        access_key: key,
+        subject: '✅ Тест — Powermatic Email працює!',
+        from_name: 'Powermatic Shop',
+        message: 'Це тестовий лист. Email сповіщення про замовлення налаштовано правильно! 🎉'
+      })
+    });
+    const data = await res.json();
+    if (data.success) st.innerHTML = '<span style="color:#22c55e">✅ Тестовий лист надіслано! Перевірте пошту.</span>';
+    else st.innerHTML = `<span style="color:var(--accent)">❌ Помилка: ${data.message}</span>`;
+  } catch(err) {
+    st.innerHTML = `<span style="color:var(--accent)">❌ Помилка з'єднання</span>`;
+  }
+}
+
+// Save / load notify email
+function saveOrderEmailsList() {
+  const textarea = document.getElementById('orderEmailsList');
+  const emails = textarea.value.split('\n')
+    .map(e => e.trim())
+    .filter(e => e && e.includes('@'));
+  
+  if (emails.length === 0) {
+    const st = document.getElementById('emailStatus');
+    st.innerHTML = '<span style="color:var(--accent)">⚠️ Додайте хоча б одну email адресу</span>';
+    return;
+  }
+  
+  saveOrderEmails(emails);
+  updateEmailStatsDisplay();
+  
+  const st = document.getElementById('emailStatus');
+  st.innerHTML = `<span style="color:#22c55e">✅ ${emails.length} email адрес(и) збережено</span>`;
+}
+
+function updateEmailStatsDisplay() {
+  const emails = getOrderEmails();
+  const stats = localStorage.getItem('email_stats');
+  const statsData = stats ? JSON.parse(stats) : {};
+  
+  let html = '';
+  const now = new Date();
+  
+  emails.forEach((email, idx) => {
+    const stat = statsData[email] || { count: 0, firstDate: new Date().toISOString() };
+    const firstDate = new Date(stat.firstDate);
+    const daysDiff = Math.floor((now - firstDate) / (1000 * 60 * 60 * 24));
+    const remaining = Math.max(0, 240 - stat.count);
+    const daysRemaining = Math.max(0, 31 - daysDiff);
+    
+    const statusColor = stat.count >= 240 ? '#e8252a' : (stat.count >= 180 ? '#ff9500' : '#22c55e');
+    const indicator = stat.count >= 240 ? '⚠️' : (stat.count >= 180 ? '⏱️' : '✅');
+    
+    html += `<div style="margin-bottom:8px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span><b>${idx + 1}. ${email}</b></span>
+        <span style="color:${statusColor};font-weight:bold;">${indicator} ${stat.count}/240</span>
+      </div>
+      <div style="font-size:.78rem;color:#999;margin-top:3px;">
+        Залишилось: ${remaining} · Дні: ${daysRemaining}/31
+      </div>
+    </div>`;
+  });
+  
+  document.getElementById('emailStatsDisplay').innerHTML = html || 'Немає даних';
+}
+
+function resetEmailStats() {
+  if (confirm('Скинути всю статистику email\'ів?')) {
+    localStorage.removeItem('email_stats');
+    localStorage.removeItem('current_email_idx');
+    updateEmailStatsDisplay();
+    showToast('✅ Статистика скинута');
+  }
+}
+
+function saveNotifyEmail(val) {
+  // Для сумісності, перенаправляємо на нову систему
+  if (val.trim()) {
+    saveOrderEmails([val.trim()]);
+  }
+}
+
+function saveW3fKey(val) {
+  localStorage.setItem('w3f_key', val.trim());
+  const st = document.getElementById('emailStatus');
+  if (!st) return;
+  if (val.length > 20) {
+    st.innerHTML = '<span style="color:#22c55e">✅ Ключ збережено — натисніть «Тестовий лист» щоб перевірити</span>';
+  } else if (val.length > 0) {
+    st.innerHTML = '<span style="color:var(--accent)">⚠️ Схоже на невірний ключ</span>';
+  } else {
+    st.textContent = '';
+  }
+}
+
+// ════════════════════════════════════════
+// SEARCH
+// ════════════════════════════════════════
+function toggleSearchSetting(enabled) {
+  localStorage.setItem('search_enabled', enabled ? '1' : '0');
+  applySearchSetting();
+}
+
+function applySearchSetting() {
+  const enabled = localStorage.getItem('search_enabled') === '1';
+  const wrap = document.getElementById('searchWrap');
+  if (wrap) wrap.style.display = enabled ? '' : 'none';
+  const toggle = document.getElementById('searchToggle');
+  if (toggle) toggle.checked = enabled;
+  if (!enabled) {
+    // Reset search when disabled
+    const si = document.getElementById('searchInput');
+    if (si) si.value = '';
+    renderGrid(allProds);
+  }
+}
+
+function doSearch(query) {
+  const q = query.toLowerCase().trim();
+  if (!q) { renderGrid(allProds); return; }
+  const filtered = allProds.filter(p =>
+    (p.name||'').toLowerCase().includes(q) ||
+    (p.desc||'').toLowerCase().includes(q) ||
+    (p.tag||'').toLowerCase().includes(q)
+  );
+  renderGrid(filtered);
+}
+
+function clearSearch() {
+  const si = document.getElementById('searchInput');
+  if (si) { si.value = ''; si.focus(); }
+  renderGrid(allProds);
+}
 ['detailOverlay','orderOverlay'].forEach(id => {
   document.getElementById(id).addEventListener('click', ev => {
     if (ev.target === ev.currentTarget) { closeDetail(); closeOrder(); }
@@ -1161,14 +1484,34 @@ function loadSettingsTab() {
     <div>🔗 URL: <code style="background:var(--bg);padding:2px 7px;border-radius:5px;font-size:.8rem;">${SUPABASE_URL}</code></div>
     <div style="margin-top:6px;">🔑 Anon Key: <code style="background:var(--bg);padding:2px 7px;border-radius:5px;font-size:.8rem;">${SUPABASE_ANON.slice(0,24)}…</code></div>
   `;
-  // Load saved Anthropic key into field
+  // Load saved Anthropic key
   loadAnthropicKeyField();
+  // Load order emails list
+  const emailsList = document.getElementById('orderEmailsList');
+  if (emailsList) {
+    const emails = getOrderEmails();
+    emailsList.value = emails.join('\n');
+  }
+  // Load Web3Forms key
+  const w3fEl = document.getElementById('w3fKey');
+  if (w3fEl) w3fEl.value = localStorage.getItem('w3f_key') || '';
+  // Update email stats display
+  updateEmailStatsDisplay();
+  // Clear test status
+  const ts = document.getElementById('emailTestStatus');
+  if (ts) ts.innerHTML = '';
+  // Load search toggle
+  const toggle = document.getElementById('searchToggle');
+  if (toggle) toggle.checked = localStorage.getItem('search_enabled') === '1';
 }
 
 // ════════════════════════════════════════
 // STATS
 // ════════════════════════════════════════
 async function loadStats() {
+  // Update email display on dashboard
+  const de = document.getElementById('dashEmailDisplay');
+  if (de) de.textContent = getOrderEmail();
   try {
     const [{ count: pCount }, { count: oCount }, { data: newOrds }, { data: revenue }] = await Promise.all([
       sb.from('products').select('*', {count:'exact', head:true}),
